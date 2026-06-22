@@ -1,0 +1,113 @@
+/* --- Global Styles --- */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --primary-blue: #3b82f6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --danger-red: #ef4444;
+    --warning-orange: #f59e0b;
+    --success-green: #10b981;
+    --border-color: #334155;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* --- Container & Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- Dashboard & Advisory Logic --- */
+.advisory-panel {
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    border-left: 6px solid transparent;
+}
+
+/* Dynamic Classes used by HTML logic */
+.critical-zone { 
+    background: rgba(239, 68, 68, 0.1); 
+    border-color: var(--danger-red); 
+}
+
+.warning-zone { 
+    background: rgba(245, 158, 11, 0.1); 
+    border-color: var(--warning-orange); 
+}
+
+.safe-zone { 
+    background: rgba(16, 185, 129, 0.1); 
+    border-color: var(--success-green); 
+}
+
+/* --- Stats & Card Styling --- */
+.stats-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    min-width: 250px;
+}
+
+.stats-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-blue); /* Default color */
+}
+
+/* Highlighted result color for the stats card */
+.value-danger { color: var(--danger-red); }
+.value-warning { color: var(--warning-orange); }
+.value-success { color: var(--success-green); }
+
+/* --- Print & Report Optimization --- */
+@media print {
+    /* Hide the web UI during print */
+    .no-print, .btn-back { display: none !important; }
+
+    body {
+        background-color: white !important;
+        color: black !important;
+    }
+
+    /* Ensure colors are rendered in the PDF output [cite: 19, 21] */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .advisory-panel {
+        background-color: #f8fafc !important;
+        border: 2px solid #000 !important;
+        color: black !important;
+    }
+
+    .critical-zone { border-color: #dc3545 !important; }
+}
+
+/* --- Media Elements --- */
+.media-container {
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    width: 100%;
+}
+
+video, img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

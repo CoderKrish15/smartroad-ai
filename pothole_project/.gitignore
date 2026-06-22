@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# VS Code
+.vscode/
+
+# YOLO Training Results
+runs/
+
+# User Uploads
+uploads/
+
+# Generated Outputs
+static/outputs/
+static/output.jpg
+static/output.mp4
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+yolov8n.pt
