@@ -1,146 +1,374 @@
-# AI Pothole Prediction System
-### YOLOv8 + GPS Tracking + Danger Zone Alerts
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-green)
+![Flask](https://img.shields.io/badge/Flask-Web%20App-black)
+![License](https://img.shields.io/badge/License-MIT-orange)
 
-Works with **images** and **video**. Detects potholes, tags them with GPS,
-flags dangerous road sections (>15 potholes/km), and alerts government authorities
-via Email, SMS, and REST API.
+# 🚧 SmartRoad AI
+
+### AI-Powered Road Infrastructure Analysis and Safety Assessment System
+
+SmartRoad AI is an intelligent road monitoring platform that combines **YOLOv8-based pothole detection**, automated **road condition assessment**, and **infrastructure report generation**.
+
+The system analyzes road images and videos, detects potholes, evaluates road safety conditions, collects road location details, and generates professional maintenance reports with safety recommendations.
+
+Designed for:
+
+- Smart City Initiatives
+- Municipal Authorities
+- Transportation Departments
+- Road Maintenance Agencies
 
 ---
 
-## Project Structure
+## 📌 Problem Statement
 
-```
-pothole_project/
-├── main.py               ← Run this (entry point)
-├── train.py              ← Run once to train model
-├── processor.py          ← Image + video detection engine
-├── gps_tracker.py        ← GPS coordinates module
-├── detection_logger.py   ← Saves detections to CSV
-├── prediction_engine.py  ← 1 km danger zone analysis
-├── alert_dispatcher.py   ← Email / SMS / API alerts
-├── requirements.txt
+Road potholes are one of the leading causes of:
+
+- 🚗 Vehicle Damage
+- 🚦 Traffic Congestion
+- ⚠️ Road Accidents
+- 💰 Increased Maintenance Costs
+
+Traditional road inspections are:
+
+- Manual
+- Time-consuming
+- Expensive
+
+SmartRoad AI automates the inspection process using **Artificial Intelligence** and **Computer Vision**.
+
+---
+
+## ✨ Features
+
+### 🔍 Intelligent Pothole Detection
+
+- Detect potholes from road images
+- Detect potholes from road videos
+- YOLOv8-based object detection
+- Unique pothole identification
+- Accurate localization of damaged regions
+
+### 📊 Automated Road Analysis
+
+- Total pothole count
+- Road condition evaluation
+- Infrastructure assessment
+
+### 📍 Location-Aware Reporting
+
+Before generating reports, users provide:
+
+- Road Name
+- Site Address
+- GPS Coordinates (Optional)
+
+### 🚦 Road Risk Assessment
+
+#### 🟢 Safe Zone
+
+Road condition is acceptable with minimal risk.
+
+#### 🟡 Moderate Risk Zone
+
+Road requires monitoring and scheduled maintenance.
+
+#### 🔴 Critical Danger Zone
+
+Immediate repair and intervention required.
+
+### ⚠️ Safety Advisory Engine
+
+#### Cars & Two-Wheelers
+
+- Safe speed recommendations
+- Suspension damage warnings
+- Tire safety alerts
+
+#### Heavy Vehicles
+
+- Axle damage prevention guidance
+- Load-bearing recommendations
+- Safe maneuvering guidance
+
+### 📄 Professional Report Generation
+
+Generated reports include:
+
+- Timestamp
+- Road location
+- Detection image/frame
+- Pothole count
+- Risk classification
+- Safety advisory
+- Driving recommendations
+- Maintenance recommendations
+
+### 🎥 Multi-Input Support
+
+- Image Analysis
+- Video Analysis
+
+### 🌐 Web Application
+
+- Flask-based interface
+- Real-time visualization
+- Report generation dashboard
+
+---
+
+## 🛠️ Technology Stack
+
+### Programming Language
+
+- Python
+
+### AI & Deep Learning
+
+- YOLOv8
+- Ultralytics
+
+### Computer Vision
+
+- OpenCV
+
+### Web Development
+
+- Flask
+- HTML5
+- CSS3
+
+### Dataset
+
+- Roboflow Pothole Segmentation Dataset
+
+---
+
+## 📂 Project Structure
+
+```text
+smartroad-ai/
 │
-├── images/               ← Put test images here (.jpg / .png)
-├── videos/               ← Put test videos here (.mp4 / .avi)
-├── output/               ← Annotated results saved here
-│   └── frames/           ← Video frame snapshots saved here
-├── logs/
-│   └── detections.csv    ← All detections logged here
-└── alerts/               ← Alert JSON files saved here
+├── app.py
+├── detector.py
+├── tracker.py
+├── train.py
+├── requirements.txt
+├── README.md
+│
+├── model/
+│   └── best.pt
+│
+├── Pothole_Segmentation_YOLOv8-1/
+│   ├── train/
+│   ├── valid/
+│   ├── data.yaml
+│   └── dataset files
+│
+├── static/
+│   └── style.css
+│
+├── templates/
+│   ├── index.html
+│   ├── image.html
+│   └── video.html
+│
+└── assets/
+    ├── homepage.png
+    ├── image_detection.png
+    ├── image_report.png
+    ├── video_detection.png
+    ├── video_report.png
+    ├── location_input.png
+    ├── architecture.png
+    └── demo.gif
 ```
 
 ---
 
-## Setup (Step by Step)
+## 🧠 Model Information
 
-### Step 1 — Open project in VS Code
-```
-File → Open Folder → select pothole_project/
+| Parameter | Value |
+|------------|--------|
+| Model | YOLOv8 |
+| Task | Pothole Detection |
+| Framework | Ultralytics |
+| Weights | best.pt |
+| Dataset | Roboflow Pothole Dataset |
+
+---
+
+## 🚀 System Workflow
+
+```text
+Upload Image / Video
+          ↓
+YOLOv8 Detection
+          ↓
+Pothole Counting
+          ↓
+Road Risk Assessment
+          ↓
+Location Input
+          ↓
+Report Generation
+          ↓
+Safety Advisory
 ```
 
-### Step 2 — Create virtual environment
+---
+
+## 📸 Screenshots
+
+### 🏠 Home Page
+
+![Home Page](assets/homepage.png)
+
+---
+
+### 🖼️ Image Detection
+
+![Image Detection](assets/image_detection.png)
+
+---
+
+### 📍 Location Input
+
+Before generating the infrastructure report, users provide road location information to associate analysis results with a specific road segment.
+
+![Location Input](assets/location_input.png)
+
+---
+
+### 📄 Image Report
+
+![Image Report](assets/image_report.png)
+
+---
+
+### 🎥 Video Detection
+
+![Video Detection](assets/video_detection.png)
+
+---
+
+### 📄 Video Report
+
+![Video Report](assets/video_report.png)
+
+---
+
+## 🏗️ System Architecture
+
+![Architecture](assets/architecture.png)
+
+---
+
+## 🎬 Demo
+
+The following demonstration showcases the complete workflow of SmartRoad AI:
+
+![Demo](assets/demo.gif)
+
+---
+
+## 📄 Sample Report
+
+### Example Output
+
+**Location:** Mumbai-Pune Highway
+
+**Total Potholes Detected:** 38
+
+**Risk Level:** 🔴 Critical
+
+**Recommendation:**
+
+Immediate road intervention and pothole patching required. Drivers should reduce speed and proceed with caution.
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/CoderKrish15/smartroad-ai.git
+```
+
+### Navigate to Project
+
+```bash
+cd smartroad-ai
+```
+
+### Create Virtual Environment
+
 ```bash
 python -m venv venv
+```
 
-# Activate (Windows):
+### Activate Environment
+
+#### Windows
+
+```bash
 venv\Scripts\activate
+```
 
-# Activate (Mac/Linux):
+#### Linux / macOS
+
+```bash
 source venv/bin/activate
 ```
 
-### Step 3 — Install dependencies
+### Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4 — Train the model (run once)
+### Run Application
+
 ```bash
-python train.py
+python app.py
 ```
-This downloads your Roboflow dataset and trains YOLOv8.
-Best model saved to: `runs/pothole_train/weights/best.pt`
 
----
+### Open Browser
 
-## Running the System
-
-### Interactive menu (easiest)
-```bash
-python main.py
-```
-Select from the menu:
-- 1 → process images
-- 2 → process video
-- 3 → both
-- 4 → view danger zone report
-- 5 → clear logs
-
-### Command line (direct)
-```bash
-# Images only
-python main.py --mode images
-
-# Video only
-python main.py --mode video
-
-# Both
-python main.py --mode both
-
-# Just show danger zone report from saved logs
-python main.py --mode report
-
-# Clear old logs before running
-python main.py --mode video --clear-log
+```text
+http://127.0.0.1:5000
 ```
 
 ---
 
-## GPS Configuration
+## 🎯 Applications
 
-Edit `gps_tracker.py` — change `GPS_MODE`:
-
-| Mode | When to use |
-|------|-------------|
-| `"mock"` | Testing — simulates GPS movement along a route |
-| `"manual"` | Fixed location — set `MANUAL_LAT` and `MANUAL_LON` |
-| `"real"` | Hardware GPS connected via `gpsd` |
-
----
-
-## Alert Configuration
-
-Edit `alert_dispatcher.py`:
-
-```python
-ENABLE_EMAIL = False   # Set True and fill EMAIL_FROM, EMAIL_PASS, EMAIL_TO
-ENABLE_SMS   = False   # Set True and fill Twilio credentials
-ENABLE_API   = False   # Set True and fill GOVT_API_URL
-ENABLE_FILE  = True    # Always on — saves JSON to /alerts
-```
-
-Alert files are always saved to `alerts/` even without email/SMS.
+- Smart City Infrastructure Monitoring
+- Municipal Road Inspection
+- Highway Safety Assessment
+- Transportation Departments
+- Infrastructure Analytics
+- Road Maintenance Planning
+- Asset Management Systems
 
 ---
 
-## Danger Zone Logic
+## 🔮 Future Enhancements
 
-- Every pothole detection is logged with GPS coordinates
-- A sliding 1 km window scans all detections
-- If **>15 potholes** found within any 1 km stretch → DANGER ZONE
-- Severity levels:
-  - **MEDIUM** : 15–19 potholes/km
-  - **HIGH**   : 20–29 potholes/km
-  - **CRITICAL**: 30+ potholes/km
+- GPS Integration
+- Real-Time Camera Monitoring
+- Cloud Deployment
+- Mobile Application
+- Smart City Dashboard
+- Severity-Based Pothole Ranking
+- Historical Road Condition Tracking
+- AI-Powered Repair Recommendation Engine
 
 ---
 
-## Output Files
+## ⭐ Support
 
-| File | Description |
-|------|-------------|
-| `output/pred_*.jpg` | Annotated images with detection boxes |
-| `output/pred_*.mp4` | Annotated video with live overlay |
-| `output/frames/*.jpg` | Video frame snapshots |
-| `logs/detections.csv` | All detections with GPS + confidence |
-| `alerts/alert_*.json` | Danger zone alert records |
+If you found this project useful, please consider giving it a ⭐ on GitHub.
+
+It helps the project reach more developers and researchers.
