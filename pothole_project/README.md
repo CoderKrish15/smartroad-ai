@@ -1,7 +1,6 @@
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-green)
 ![Flask](https://img.shields.io/badge/Flask-Web%20App-black)
-![License](https://img.shields.io/badge/License-MIT-orange)
 
 # 🚧 SmartRoad AI
 
